@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You, My Love 💕</title>
+  <meta name="description" content="A special place made just for you">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Kanit:wght@300;400;500;600;700&family=Mali:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Lock Screen -->
+  <div id="lockScreen">
+    <div class="lock-box">
+      <div class="lock-icon"><i data-lucide="lock-keyhole"
+          style="width: 60px; height: 60px; color: var(--accent-light);"></i></div>
+      <h2>Unlock My Heart</h2>
+      <p>กรุณาใส่วันที่เราเป็นแฟนกัน</p>
+      <input type="password" id="lockInput" class="lock-input" placeholder="DDMMYYYY" maxlength="8">
+      <button id="lockBtn" class="lock-btn">ปลดล็อค <i data-lucide="key"
+          style="width:18px;height:18px;vertical-align:middle;margin-left:5px;"></i></button>
+      <p id="lockError" class="lock-error">รหัสผ่านไม่ถูกต้อง ลองอีกครั้งนะ</p>
+      <p class="lock-hint">Hint: วันแรกของเรา</p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Particles -->
+  <div id="particles"></div>
+
+  <!-- Nav -->
+  <nav class="nav" id="mainNav" style="display:none;">
+    <a href="#hero">Home</a>
+    <a href="#letter">Letter</a>
+    <a href="#gallery">Gallery</a>
+
+    <a href="#quiz">Quiz</a>
+    <a href="#music">Music</a>
+  </nav>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightboxImg" src="" alt="Photo">
+  </div>
+
+  <!-- Music Toggle -->
+
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Made with love, just for you</div>
+      <h1 class="hero-title">A Little Something<br>For You</h1>
+      <p class="hero-sub">To my girlfriend Kaofai <3 </p>
+    </div>
+    <div class="scroll-hint">↓ Scroll down, my love ↓</div>
+  </section>
+
+  <!-- ===== COUNTDOWN ===== -->
+  <div class="counter-section">
+    <div class="counter-grid" id="counterGrid">
+      <div class="counter-card">
+        <div class="counter-num" id="cDays">0</div>
+        <div class="counter-label">Days</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-num" id="cHours">0</div>
+        <div class="counter-label">Hours</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-num" id="cMins">0</div>
+        <div class="counter-label">Minutes</div>
+      </div>
+      <div class="counter-card">
+        <div class="counter-num" id="cSecs">0</div>
+        <div class="counter-label">Seconds</div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text-dim);margin-top:15px;font-size:.9rem;">...ที่เราอยู่ด้วยกัน</p>
+  </div>
+
+  <!-- ===== LETTER ===== -->
+  <section id="letter">
+    <h2 class="s-title reveal">My Letter To You</h2>
+    <p class="s-subtitle reveal">กดที่ซองจดหมายเพื่อเปิดอ่าน</p>
+    <div class="env-container reveal" id="envContainer">
+      <div class="envelope">
+        <div class="envelope-flap">
+          <div class="flap-sticker"><i data-lucide="heart" style="fill: #e53935; stroke: #b71c1c;"></i></div>
+        </div>
+        <div class="envelope-front-left"></div>
+        <div class="envelope-front-right"></div>
+        <div class="envelope-front-bottom"></div>
+        <div class="env-letter">
+          <p class="salutation" style="margin-bottom:15px; font-size:1.3rem;">My love,</p>
+          <p class="letter-body" id="letterBody" style="font-size:1.1rem; line-height:1.6; min-height: 120px;">
+          </p>
+          <p class="sign-off" id="signOff" style="margin-top:20px; text-align:right; font-size:1.2rem; opacity:0; transition: opacity 1s ease;">Forever Yours, Kaofai</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section id="gallery">
+    <h2 class="s-title reveal">Our Memories</h2>
+    <p class="s-subtitle reveal">ความทรงจำดีๆ ของเรา</p>
+    <div class="gallery-container reveal">
+      <div class="polaroid" onclick="openLightbox(this)">
+        <img src="images/png1.jpg?v=1" alt="Moment 1" onerror="this.src='https://via.placeholder.com/200?text=Photo+1';">
+        <div class="caption">Moo 💕</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox(this)">
+        <img src="images/png2.jpg?v=1" alt="Moment 2" onerror="this.src='https://via.placeholder.com/200?text=Photo+2';">
+        <div class="caption">Cute</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox(this)">
+        <img src="images/png3.jpg?v=1" alt="Moment 3" onerror="this.src='https://via.placeholder.com/200?text=Photo+3';">
+        <div class="caption">Together</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox(this)">
+        <img src="images/png4.jpg?v=1" alt="Moment 4" onerror="this.src='https://via.placeholder.com/200?text=Photo+4';">
+        <div class="caption">Always</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox(this)">
+        <img src="images/png5.jpg?v=1" alt="Moment 5" onerror="this.src='https://via.placeholder.com/200?text=Photo+5';">
+        <div class="caption">Smile</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox(this)">
+        <img src="images/png6.JPG?v=1" alt="Moment 6" onerror="this.src='https://via.placeholder.com/200?text=Photo+6';">
+        <div class="caption">Everything </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MUSIC ===== -->
+  <section id="music">
+    <h2 class="s-title reveal">Our Song</h2>
+    <p class="s-subtitle reveal">เปิดฟังเพลงของเราสิ</p>
+    <div class="music-player-container reveal">
+      <div class="vinyl-wrapper">
+        <div class="vinyl-record">
+          <div class="vinyl-center"></div>
+        </div>
+      </div>
+      <div class="youtube-wrapper">
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/3mYVyVY-lU4?controls=1"
+          title="YouTube video player" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="quiz">
+    <h2 class="s-title reveal">How Well Do You Know Us?</h2>
+    <p class="s-subtitle reveal">มาทดสอบกันว่าเธอรู้จักเราดีแค่ไหน</p>
+    <div class="quiz-card reveal" id="quizCard">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <h3 id="quizQuestion"></h3>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-result" id="quizResult" style="display:none;"></div>
+      <button class="quiz-restart" id="quizRestart" style="display:none;" onclick="startQuiz()">เล่นอีกครั้ง <i
+          data-lucide="rotate-ccw" style="width:16px;height:16px;vertical-align:middle;margin-left:5px;"></i></button>
+    </div>
+  </section>
+
+  <!-- ===== CLOSING ===== -->
+  <section id="closing">
+    <div class="reveal">
+      <h2 class="closing-text">I Love You To The Moon<br>And Back!</h2>
+      <div class="mega-heart" id="megaHeart"><i data-lucide="heart"
+          style="width: 80px; height: 80px; stroke-width:1;"></i></div>
+      <p style="color:var(--text-dim);margin-top:20px;font-size:.9rem;">กดหัวใจสิ <i data-lucide="pointer"
+          style="width:14px;height:14px;vertical-align:middle;"></i></p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+
+</html>
